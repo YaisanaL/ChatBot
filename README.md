@@ -18,58 +18,52 @@ ai-knowledge-assistant/
 
 ---
 
-## Quick Start (5 minutes)
+## Quick Start
 
-### 1 — Get a Grock API Key 
+### 1. Get a Groq API Key
 
-1. Go to https://aistudio.google.com/app/apikey
-2. Click **Create API Key**
-3. Copy it — you'll use it in step 3
+1. Visit https://console.groq.com/keys
+2. Sign in or create an account.
+3. Create a new API key.
+4. Copy your API key.
 
-### 2 — Install backend dependencies
+### 2. Install Backend Dependencies
 
 ```bash
 cd backend
+python -m venv venv
+source venv/bin/activate
 pip install -r requirements.txt
 ```
 
-> Need Python 3.9+. Optionally use a venv:
-> `python -m venv .venv && source .venv/bin/activate`
+### 3. Configure Environment Variables
 
-### 3 — Start the backend
+Create a `.env` file inside the backend folder:
+
+```env
+GROQ_API_KEY=your_actual_api_key
+```
+
+### 4. Start the Backend
 
 ```bash
-# Linux / macOS
-GEMINI_API_KEY=your_key_here uvicorn main:app --reload --port 8000
-
-# Windows (PowerShell)
-$env:GEMINI_API_KEY="your_key_here"
 uvicorn main:app --reload --port 8000
 ```
 
-You should see:
-```
-INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
-```
+Backend runs at:
+http://127.0.0.1:8000
 
-### 4 — Open the frontend
+API documentation:
+http://127.0.0.1:8000/docs
 
-Just open the file in your browser — **no build step needed!**
+### 5. Open the Frontend
 
-```bash
-# macOS
-open frontend/index.html
+Open `frontend/index.html` in your browser.
 
-# Linux
-xdg-open frontend/index.html
-
-# Windows
-start frontend/index.html
-```
-
-Or drag `frontend/index.html` into Chrome/Firefox.
+No frontend build step is required.
 
 ---
+
 
 ## Features
 
@@ -87,19 +81,22 @@ Or drag `frontend/index.html` into Chrome/Firefox.
 ## RAG Pipeline (Simplified)
 
 ```
-Upload file
-    ↓
-Extract text (pdfplumber / python-docx / plain text)
-    ↓
-Chunk into ~500-word windows with 50-word overlap
-    ↓
-Store chunks in memory (dict)
-    ↓
-Query → keyword scoring → retrieve top 4 chunks
-    ↓
-Prompt Gemini with chunks + question
-    ↓
-Return answer + citation excerpts
+Document Upload
+      ↓
+Text Extraction
+      ↓
+Text Chunking
+      ↓
+In-memory Storage
+      ↓
+Keyword-based Retrieval
+      ↓
+Top 4 Relevant Chunks
+      ↓
+Groq API (Llama Model)
+      ↓
+AI-generated Answer
+
 ```
 
 ---
